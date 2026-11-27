@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.env
+
+# SQLite database
+database/*.db
+database/*.sqlite3
+
+# Generated QR codes
+qrcodes/*.png
+
+# Generated files
+*.log
+.DS_Store
+.vscode/

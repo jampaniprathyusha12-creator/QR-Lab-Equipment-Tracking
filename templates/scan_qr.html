@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan Equipment QR - LabTrack</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <h2>LabTrack</h2>
+        <p class="sidebar-subtitle">Campus Laboratory System</p>
+
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/add-equipment">Register Equipment</a>
+            <a href="/scan" class="active">Scan QR Code</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Equipment Tracking System
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Scan Equipment QR Code</h1>
+                <p>Scan a laboratory equipment QR code to view its details.</p>
+            </div>
+
+            <a href="/" class="primary-btn">Back to Dashboard</a>
+        </header>
+
+        <section class="equipment-section scanner-section">
+
+            <div class="section-heading">
+                <h2>QR Code Scanner</h2>
+                <p>Allow camera access and position the QR code inside the scanner.</p>
+            </div>
+
+            <div id="reader"></div>
+
+            <p id="scan-message">
+                Camera scanner is ready.
+            </p>
+
+            <button type="button" id="startScanner" class="primary-btn">
+                Start Scanner
+            </button>
+
+            <button type="button" id="stopScanner" class="secondary-btn">
+                Stop Scanner
+            </button>
+
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/scanner.js') }}"></script>
+
+</body>
+
+</html>

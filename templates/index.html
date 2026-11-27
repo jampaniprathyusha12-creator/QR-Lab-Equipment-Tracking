@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LabTrack - Equipment Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <h2>LabTrack</h2>
+        <p class="sidebar-subtitle">Campus Laboratory System</p>
+
+        <nav>
+            <a href="/" class="active">Dashboard</a>
+            <a href="/add-equipment">Register Equipment</a>
+            <a href="/scan">Scan QR Code</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Equipment Tracking System
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Laboratory Dashboard</h1>
+                <p>Manage and monitor your laboratory equipment</p>
+            </div>
+
+            <a href="/add-equipment" class="primary-btn">
+                + Add Equipment
+            </a>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">01</div>
+                <p>Total Equipment</p>
+                <h2>{{ total }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">02</div>
+                <p>Available</p>
+                <h2>{{ available }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">03</div>
+                <p>Currently In Use</p>
+                <h2>{{ in_use }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon red">04</div>
+                <p>Under Maintenance</p>
+                <h2>{{ maintenance_count }}</h2>
+            </div>
+
+        </section>
+
+        <section class="equipment-section">
+
+
+            <div class="section-heading">
+                <div>
+                    <h2>Registered Equipment</h2>
+                    <p>Search and manage laboratory assets</p>
+                </div>
+            </div>
+
+            <form method="GET" action="/" class="filter-form">
+
+                <input type="text" name="search" placeholder="Search equipment name, code or location..."
+                    value="{{ search }}">
+
+                <select name="category">
+                    <option value="">All Categories</option>
+
+                    {% for item in categories %}
+                    <option value="{{ item.category }}" {% if selected_category==item.category %}selected{% endif %}>
+                        {{ item.category }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <select name="status">
+                    <option value="">All Statuses</option>
+
+                    <option value="Available" {% if selected_status=='Available' %}selected{% endif %}>
+                        Available
+                    </option>
+
+                    <option value="In Use" {% if selected_status=='In Use' %}selected{% endif %}>
+                        In Use
+                    </option>
+
+                    <option value="Under Maintenance" {% if selected_status=='Under Maintenance' %}selected{% endif %}>
+                        Under Maintenance
+                    </option>
+                </select>
+
+                <button type="submit" class="primary-btn">Search</button>
+
+                <a href="/" class="secondary-btn">Clear</a>
+
+            </form>
+
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Equipment Code</th>
+                            <th>Equipment Name</th>
+                            <th>Category</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in equipment %}
+                        <tr>
+                            <td>{{ item.equipment_code }}</td>
+                            <td>{{ item.name }}</td>
+                            <td>{{ item.category }}</td>
+                            <td>{{ item.location }}</td>
+                            <td>
+                                <span class="status {{ item.status|lower|replace(' ', '-') }}">
+                                    {{ item.status }}
+                                </span>
+                            </td>
+                            <td>
+                                <a class="view-btn" href="{{ url_for('equipment_details', equipment_id=item.id) }}">
+                                    View Details
+                                </a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="empty-state">
+                                No equipment registered yet.
+                                Click Add Equipment to get started.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <footer>
+            LabTrack | Campus Laboratory Equipment Tracking System
+        </footer>
+
+    </main>
+
+</body>
+
+</html>

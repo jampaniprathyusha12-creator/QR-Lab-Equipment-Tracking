@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Equipment - LabTrack</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <h2>LabTrack</h2>
+        <p class="sidebar-subtitle">Campus Laboratory System</p>
+
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/add-equipment" class="active">Register Equipment</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Equipment Tracking System
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Register New Equipment</h1>
+                <p>Add laboratory equipment to the tracking system</p>
+            </div>
+
+            <a href="/" class="primary-btn">Back to Dashboard</a>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <section class="equipment-section">
+
+            <div class="section-heading">
+                <h2>Equipment Information</h2>
+                <p>Enter the details of the laboratory equipment</p>
+            </div>
+
+            <form action="/add-equipment" method="POST" class="equipment-form">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Equipment Name *</label>
+                        <input type="text" name="name" placeholder="Example: Digital Microscope" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Equipment Code *</label>
+                        <input type="text" name="equipment_code" placeholder="Example: LAB-EQ-001" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Category *</label>
+                        <select name="category" required>
+                            <option value="">Select Category</option>
+                            <option>Computer Equipment</option>
+                            <option>Optical Equipment</option>
+                            <option>Electronic Equipment</option>
+                            <option>Measurement Equipment</option>
+                            <option>Scientific Instruments</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Laboratory Location *</label>
+                        <input type="text" name="location" placeholder="Example: Computer Lab 1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Purchase Date</label>
+                        <input type="date" name="purchase_date">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Description</label>
+                        <textarea name="description" placeholder="Enter equipment details..." rows="4"></textarea>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <a href="/" class="secondary-btn">Cancel</a>
+                    <button type="submit" class="primary-btn">
+                        Register Equipment
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>
